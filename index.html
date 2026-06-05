@@ -1,0 +1,1573 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>FAVO Café — A sua casa do bolo</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;600&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            :root {
+                --rosa: #c8426a;
+                --rosa-escuro: #a83358;
+                --rosa-claro: #f0d6de;
+                --rosa-bg: #fdf5f7;
+                --cinza-texto: #444;
+                --cinza-leve: #f7f7f7;
+                --branco: #ffffff;
+                --fonte: "Montserrat", sans-serif;
+                --fonte-body: "Open Sans", sans-serif;
+            }
+
+            html {
+                scroll-behavior: smooth;
+            }
+            body {
+                font-family: var(--fonte-body);
+                color: var(--cinza-texto);
+                background: var(--branco);
+            }
+
+            /* ── TOPO AVISO ── */
+            .topo-aviso {
+                background: var(--rosa);
+                color: #fff;
+                text-align: center;
+                padding: 0.5rem 1rem;
+                font-size: 0.78rem;
+                font-family: var(--fonte);
+                font-weight: 600;
+                letter-spacing: 0.5px;
+            }
+            .topo-aviso a {
+                color: #fff;
+                text-decoration: underline;
+            }
+
+            /* ── HEADER ── */
+            header {
+                background: #fff;
+                border-bottom: 1px solid #eee;
+                position: sticky;
+                top: 0;
+                z-index: 100;
+                box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            }
+            .header-inner {
+                max-width: 1200px;
+                margin: 0 auto;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0.9rem 2rem;
+                gap: 1.5rem;
+            }
+            .logo-link {
+                text-decoration: none;
+                display: flex;
+                align-items: center;
+            }
+            .logo-svg-wrap {
+                width: 80px;
+                height: 80px;
+                background: #0d0d0d;
+                border-radius: 50%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 1px;
+                flex-shrink: 0;
+            }
+            .logo-favo {
+                font-family: var(--fonte);
+                font-size: 1.55rem;
+                font-weight: 800;
+                color: #fff;
+                letter-spacing: -1.5px;
+                line-height: 1;
+            }
+            .logo-cafe {
+                font-family: var(--fonte);
+                font-size: 0.48rem;
+                font-weight: 500;
+                color: #c9922a;
+                letter-spacing: 3.5px;
+                text-transform: uppercase;
+            }
+            nav {
+                display: flex;
+                align-items: center;
+                gap: 2rem;
+            }
+            nav a {
+                font-family: var(--fonte);
+                font-size: 0.78rem;
+                font-weight: 600;
+                color: #333;
+                text-decoration: none;
+                letter-spacing: 0.5px;
+                text-transform: uppercase;
+                transition: color 0.2s;
+            }
+            nav a:hover {
+                color: var(--rosa);
+            }
+            .btn-cardapio {
+                font-family: var(--fonte);
+                font-size: 0.75rem;
+                font-weight: 700;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                background: var(--rosa);
+                color: #fff;
+                border: none;
+                padding: 0.65rem 1.4rem;
+                border-radius: 30px;
+                cursor: pointer;
+                text-decoration: none;
+                transition: background 0.2s;
+                white-space: nowrap;
+            }
+            .btn-cardapio:hover {
+                background: var(--rosa-escuro);
+            }
+            .hamburger {
+                display: none;
+                flex-direction: column;
+                gap: 5px;
+                cursor: pointer;
+            }
+            .hamburger span {
+                width: 24px;
+                height: 2px;
+                background: #333;
+                border-radius: 2px;
+            }
+
+            /* ── HERO ── */
+            .hero {
+                width: 100%;
+                position: relative;
+                overflow: hidden;
+            }
+            .hero-banner-img {
+                width: 100%;
+                height: auto;
+                display: block;
+            }
+            .hero-overlay {
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(
+                    to right,
+                    rgba(0, 0, 0, 0.18) 0%,
+                    transparent 60%
+                );
+            }
+            .hero-wave-top {
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                line-height: 0;
+                z-index: 2;
+            }
+            .hero-wave-top svg {
+                display: block;
+                width: 100%;
+                height: 40px;
+                transform: rotate(180deg);
+            }
+            .wave-fill {
+                fill: #ffffff;
+            }
+            .hero-btns-overlay {
+                position: absolute;
+                bottom: 2.5rem;
+                left: 50%;
+                transform: translateX(-50%);
+                display: flex;
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .btn-hero-prim {
+                font-family: var(--fonte);
+                font-size: 0.82rem;
+                font-weight: 700;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                background: var(--rosa);
+                color: #fff;
+                padding: 0.9rem 2.2rem;
+                border-radius: 30px;
+                text-decoration: none;
+                transition: background 0.2s;
+                box-shadow: 0 4px 20px rgba(200, 66, 106, 0.4);
+            }
+            .btn-hero-prim:hover {
+                background: var(--rosa-escuro);
+            }
+            .btn-hero-sec {
+                font-family: var(--fonte);
+                font-size: 0.82rem;
+                font-weight: 700;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                background: rgba(255, 255, 255, 0.92);
+                color: var(--rosa);
+                border: 2px solid var(--rosa);
+                padding: 0.9rem 2.2rem;
+                border-radius: 30px;
+                text-decoration: none;
+                transition: all 0.2s;
+            }
+            .btn-hero-sec:hover {
+                background: var(--rosa);
+                color: #fff;
+            }
+
+            /* ── SEÇÕES ── */
+            .secao {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 4rem 2rem;
+            }
+            .secao-titulo {
+                font-family: var(--fonte);
+                font-size: clamp(1.4rem, 3vw, 2rem);
+                font-weight: 800;
+                color: #222;
+                text-align: center;
+                margin-bottom: 0.5rem;
+            }
+            .secao-subtitulo {
+                text-align: center;
+                color: #888;
+                font-size: 0.9rem;
+                margin-bottom: 2.5rem;
+            }
+
+            /* FILTROS */
+            .filtros {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.6rem;
+                justify-content: center;
+                margin-bottom: 3rem;
+            }
+            .filtro-tag {
+                font-family: var(--fonte);
+                font-size: 0.72rem;
+                font-weight: 600;
+                letter-spacing: 0.5px;
+                border: 1.5px solid #ddd;
+                background: #fff;
+                color: #555;
+                padding: 0.5rem 1.1rem;
+                border-radius: 25px;
+                cursor: pointer;
+                transition: all 0.2s;
+                white-space: nowrap;
+            }
+            .filtro-tag:hover,
+            .filtro-tag.ativo {
+                background: var(--rosa);
+                color: #fff;
+                border-color: var(--rosa);
+            }
+
+            /* PRODUTOS */
+            .produtos-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+                gap: 1.5rem;
+            }
+            .produto-card {
+                background: #fff;
+                border-radius: 16px;
+                border: 1px solid #f0e6ea;
+                overflow: hidden;
+                transition:
+                    transform 0.25s,
+                    box-shadow 0.25s;
+                cursor: pointer;
+            }
+            .produto-card:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 16px 40px rgba(200, 66, 106, 0.12);
+            }
+            .produto-thumb {
+                width: 100%;
+                aspect-ratio: 1;
+                background: #f5ede8;
+                position: relative;
+                overflow: hidden;
+            }
+            .produto-thumb img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+                transition: transform 0.4s ease;
+            }
+            .produto-card:hover .produto-thumb img {
+                transform: scale(1.06);
+            }
+            .produto-badge {
+                position: absolute;
+                top: 10px;
+                left: 10px;
+                background: var(--rosa);
+                color: #fff;
+                font-family: var(--fonte);
+                font-size: 0.6rem;
+                font-weight: 700;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                padding: 0.25rem 0.65rem;
+                border-radius: 20px;
+            }
+            .produto-info {
+                padding: 1rem 1.25rem 1.25rem;
+            }
+            .produto-nome {
+                font-family: var(--fonte);
+                font-size: 0.92rem;
+                font-weight: 700;
+                color: #222;
+                margin-bottom: 0.3rem;
+            }
+            .produto-desc {
+                font-size: 0.8rem;
+                color: #888;
+                line-height: 1.5;
+                margin-bottom: 0.9rem;
+            }
+            .produto-rodape {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+            .produto-preco {
+                font-family: var(--fonte);
+                font-size: 1.15rem;
+                font-weight: 800;
+                color: var(--rosa);
+            }
+            .produto-preco small {
+                font-size: 0.7rem;
+                font-weight: 500;
+            }
+            .btn-add {
+                width: 34px;
+                height: 34px;
+                border-radius: 50%;
+                background: var(--rosa);
+                color: #fff;
+                border: none;
+                font-size: 1.2rem;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: background 0.2s;
+            }
+            .btn-add:hover {
+                background: var(--rosa-escuro);
+            }
+            .produto-card.oculto {
+                display: none;
+            }
+            .ver-todos-wrap {
+                text-align: center;
+                margin-top: 2.5rem;
+            }
+            .btn-ver-todos {
+                font-family: var(--fonte);
+                font-size: 0.8rem;
+                font-weight: 700;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                border: 2px solid var(--rosa);
+                color: var(--rosa);
+                background: transparent;
+                padding: 0.85rem 2.5rem;
+                border-radius: 30px;
+                cursor: pointer;
+                text-decoration: none;
+                transition: all 0.2s;
+                display: inline-block;
+            }
+            .btn-ver-todos:hover {
+                background: var(--rosa);
+                color: #fff;
+            }
+
+            /* DIVISOR */
+            .divisor {
+                background: var(--rosa-bg);
+                border-top: 1px solid #f0dce3;
+                border-bottom: 1px solid #f0dce3;
+            }
+
+            /* LOJAS */
+            .lojas-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 1.5rem;
+                margin-top: 2.5rem;
+            }
+            .loja-card {
+                background: #fff;
+                border-radius: 16px;
+                border: 1px solid #f0e6ea;
+                padding: 1.5rem;
+                display: flex;
+                flex-direction: column;
+                gap: 0.75rem;
+                transition: box-shadow 0.25s;
+            }
+            .loja-card:hover {
+                box-shadow: 0 8px 30px rgba(200, 66, 106, 0.1);
+            }
+            .loja-nome {
+                font-family: var(--fonte);
+                font-size: 0.95rem;
+                font-weight: 700;
+                color: #222;
+            }
+            .loja-cidade {
+                font-size: 0.78rem;
+                color: var(--rosa);
+                font-weight: 600;
+            }
+            .loja-btns {
+                display: flex;
+                gap: 0.6rem;
+                flex-wrap: wrap;
+            }
+            .btn-wpp,
+            .btn-mapa {
+                font-family: var(--fonte);
+                font-size: 0.68rem;
+                font-weight: 700;
+                letter-spacing: 0.5px;
+                text-transform: uppercase;
+                padding: 0.5rem 1rem;
+                border-radius: 20px;
+                text-decoration: none;
+                transition: all 0.2s;
+                border: 2px solid transparent;
+            }
+            .btn-wpp {
+                background: #25d366;
+                color: #fff;
+            }
+            .btn-wpp:hover {
+                background: #1ebe5a;
+            }
+            .btn-mapa {
+                background: transparent;
+                color: var(--rosa);
+                border-color: var(--rosa);
+            }
+            .btn-mapa:hover {
+                background: var(--rosa);
+                color: #fff;
+            }
+
+            /* BANNER CTA */
+            .banner-cta {
+                background: linear-gradient(
+                    135deg,
+                    var(--rosa) 0%,
+                    #e05580 100%
+                );
+                padding: 5rem 2rem;
+                text-align: center;
+                color: #fff;
+            }
+            .banner-cta h2 {
+                font-family: var(--fonte);
+                font-size: clamp(1.8rem, 4vw, 2.8rem);
+                font-weight: 800;
+                margin-bottom: 0.75rem;
+            }
+            .banner-cta p {
+                font-size: 1rem;
+                opacity: 0.85;
+                margin-bottom: 2rem;
+                font-weight: 300;
+            }
+            .btn-cta-branco {
+                font-family: var(--fonte);
+                font-size: 0.85rem;
+                font-weight: 700;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                background: #fff;
+                color: var(--rosa);
+                padding: 1rem 2.5rem;
+                border-radius: 30px;
+                text-decoration: none;
+                transition: all 0.2s;
+                display: inline-block;
+                margin: 0.4rem;
+            }
+            .btn-cta-branco:hover {
+                background: rgba(255, 255, 255, 0.2);
+                color: #fff;
+            }
+            .btn-cta-outline {
+                font-family: var(--fonte);
+                font-size: 0.85rem;
+                font-weight: 700;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                background: transparent;
+                color: #fff;
+                border: 2px solid rgba(255, 255, 255, 0.7);
+                padding: 1rem 2.5rem;
+                border-radius: 30px;
+                text-decoration: none;
+                transition: all 0.2s;
+                display: inline-block;
+                margin: 0.4rem;
+            }
+            .btn-cta-outline:hover {
+                background: rgba(255, 255, 255, 0.15);
+            }
+
+            /* FRANQUIA */
+            .franquia-secao {
+                background: #0d0d0d;
+                padding: 5rem 2rem;
+                text-align: center;
+            }
+            .franquia-secao h2 {
+                font-family: var(--fonte);
+                font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+                font-weight: 800;
+                color: #fff;
+                margin-bottom: 0.75rem;
+            }
+            .franquia-secao p {
+                color: rgba(255, 255, 255, 0.6);
+                font-size: 1rem;
+                margin-bottom: 2.5rem;
+                font-weight: 300;
+            }
+            .franquia-form {
+                max-width: 640px;
+                margin: 0 auto;
+                background: #1a1a1a;
+                border-radius: 20px;
+                padding: 2.5rem;
+                text-align: left;
+            }
+            .form-titulo {
+                font-family: var(--fonte);
+                font-size: 1rem;
+                font-weight: 700;
+                color: #fff;
+                margin-bottom: 1.5rem;
+                text-align: center;
+            }
+            .radio-grupo {
+                margin-bottom: 1.25rem;
+            }
+            .radio-grupo label {
+                font-family: var(--fonte);
+                font-size: 0.78rem;
+                font-weight: 600;
+                color: rgba(255, 255, 255, 0.7);
+                display: block;
+                margin-bottom: 0.6rem;
+            }
+            .radio-opcoes {
+                display: flex;
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+            .radio-opcoes label {
+                display: flex;
+                align-items: center;
+                gap: 0.4rem;
+                font-size: 0.85rem;
+                color: rgba(255, 255, 255, 0.6);
+                font-weight: 400;
+                margin: 0;
+                cursor: pointer;
+            }
+            .radio-opcoes input[type="radio"] {
+                accent-color: var(--rosa);
+            }
+            .form-select-dark {
+                width: 100%;
+                background: #111;
+                border: 1px solid #333;
+                color: rgba(255, 255, 255, 0.7);
+                font-family: var(--fonte-body);
+                font-size: 0.88rem;
+                padding: 0.75rem 1rem;
+                border-radius: 8px;
+                margin-bottom: 1.25rem;
+                outline: none;
+                cursor: pointer;
+            }
+            .form-select-dark:focus {
+                border-color: var(--rosa);
+            }
+            .btn-enviar-form {
+                width: 100%;
+                background: var(--rosa);
+                color: #fff;
+                font-family: var(--fonte);
+                font-size: 0.82rem;
+                font-weight: 700;
+                letter-spacing: 1.5px;
+                text-transform: uppercase;
+                border: none;
+                padding: 1rem;
+                border-radius: 10px;
+                cursor: pointer;
+                transition: background 0.2s;
+                margin-top: 0.5rem;
+            }
+            .btn-enviar-form:hover {
+                background: var(--rosa-escuro);
+            }
+            .form-ok {
+                display: none;
+                text-align: center;
+                color: #c9922a;
+                font-family: var(--fonte);
+                font-size: 0.9rem;
+                font-weight: 600;
+                padding: 1rem;
+                margin-top: 1rem;
+                background: rgba(201, 146, 42, 0.1);
+                border-radius: 8px;
+            }
+            .form-ok.visivel {
+                display: block;
+            }
+
+            /* ── FOOTER ── */
+            footer {
+                display: block;
+            }
+
+            /* Bloco escuro */
+            .footer-dark {
+                position: relative;
+                background:
+                    linear-gradient(
+                        rgba(20, 10, 5, 0.82),
+                        rgba(20, 10, 5, 0.9)
+                    ),
+                    url("2.png") center/cover no-repeat;
+                padding: 0 2rem 4rem;
+                text-align: center;
+            }
+
+            /* ONDA — ocupa 100% sem clip */
+            .footer-wave {
+                width: 100%;
+                line-height: 0;
+                margin-bottom: 3rem;
+            }
+            .footer-wave svg {
+                display: block;
+                width: 100%;
+                height: 70px;
+            }
+
+            .footer-dark-inner {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .footer-redes-titulo {
+                font-family: var(--fonte);
+                font-size: clamp(1.1rem, 3vw, 1.5rem);
+                font-weight: 700;
+                color: #fff;
+                margin-bottom: 1.5rem;
+            }
+            .footer-redes {
+                display: flex;
+                gap: 1.2rem;
+                justify-content: center;
+                margin-bottom: 2rem;
+            }
+            .footer-rede-ico {
+                width: 52px;
+                height: 52px;
+                border: 2px solid rgba(255, 255, 255, 0.5);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #fff;
+                text-decoration: none;
+                transition: all 0.25s;
+            }
+            .footer-rede-ico:hover {
+                background: #fff;
+                color: #1a1a1a;
+                border-color: #fff;
+            }
+            .btn-contato-footer {
+                display: inline-block;
+                font-family: var(--fonte);
+                font-size: 0.8rem;
+                font-weight: 700;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                color: #3a1a0a;
+                background: #e8c97a;
+                border: none;
+                padding: 1rem 2.8rem;
+                border-radius: 30px;
+                text-decoration: none;
+                margin-bottom: 2rem;
+                transition:
+                    background 0.2s,
+                    transform 0.2s;
+            }
+            .btn-contato-footer:hover {
+                background: #f0d990;
+                transform: translateY(-2px);
+            }
+            .footer-direitos {
+                font-size: 0.8rem;
+                color: rgba(255, 255, 255, 0.4);
+                letter-spacing: 0.5px;
+            }
+
+            /* Bloco branco */
+            .footer-light {
+                background: #fff;
+                border-top: 1px solid #f0dce3;
+                padding: 3rem 2rem 1.5rem;
+            }
+            .footer-inner {
+                max-width: 1200px;
+                margin: 0 auto;
+                display: flex;
+                flex-wrap: wrap;
+                align-items: flex-start;
+                justify-content: space-between;
+                gap: 2rem;
+            }
+            .footer-logo-col {
+                display: flex;
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+            .footer-logo-col p {
+                font-size: 0.82rem;
+                color: #999;
+                line-height: 1.7;
+                max-width: 220px;
+                font-weight: 300;
+            }
+            .footer-col h4 {
+                font-family: var(--fonte);
+                font-size: 0.65rem;
+                font-weight: 700;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                color: var(--rosa);
+                margin-bottom: 1rem;
+            }
+            .footer-col ul {
+                list-style: none;
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .footer-col ul a {
+                font-size: 0.85rem;
+                color: #666;
+                text-decoration: none;
+                transition: color 0.2s;
+            }
+            .footer-col ul a:hover {
+                color: var(--rosa);
+            }
+            .redes {
+                display: flex;
+                gap: 0.75rem;
+            }
+            .rede-btn {
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                background: var(--rosa-bg);
+                border: 1px solid #f0dce3;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-decoration: none;
+                font-size: 0.75rem;
+                color: var(--rosa);
+                font-weight: 700;
+                font-family: var(--fonte);
+                transition: all 0.2s;
+            }
+            .rede-btn:hover {
+                background: var(--rosa);
+                color: #fff;
+                border-color: var(--rosa);
+            }
+            .footer-bottom {
+                max-width: 1200px;
+                margin: 2rem auto 0;
+                border-top: 1px solid #f5e6eb;
+                padding-top: 1.25rem;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+            .footer-bottom p {
+                font-size: 0.78rem;
+                color: #bbb;
+            }
+            .footer-bottom span {
+                color: var(--rosa);
+            }
+
+            /* MOBILE */
+            .nav-mobile {
+                display: none;
+                flex-direction: column;
+                background: #fff;
+                border-top: 1px solid #eee;
+                padding: 1rem 2rem;
+            }
+            .nav-mobile.aberto {
+                display: flex;
+            }
+            .nav-mobile a {
+                font-family: var(--fonte);
+                font-size: 0.85rem;
+                font-weight: 600;
+                color: #333;
+                text-decoration: none;
+                padding: 0.6rem 0;
+                border-bottom: 1px solid #f5f5f5;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+
+            /* ANIMAÇÕES */
+            .fade-in {
+                opacity: 0;
+                transform: translateY(24px);
+                transition:
+                    opacity 0.7s ease,
+                    transform 0.7s ease;
+            }
+            .fade-in.visivel {
+                opacity: 1;
+                transform: none;
+            }
+
+            @media (max-width: 900px) {
+                .header-inner {
+                    flex-wrap: wrap;
+                }
+                nav {
+                    display: none;
+                }
+                .hamburger {
+                    display: flex;
+                }
+            }
+            @media (max-width: 600px) {
+                .secao {
+                    padding: 3rem 1.25rem;
+                }
+                .banner-cta {
+                    padding: 3rem 1.25rem;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="topo-aviso">
+            🎂 Baixe nosso <a href="#">cardápio online</a> e faça sua encomenda
+            com antecedência!
+        </div>
+
+        <header>
+            <div class="header-inner">
+                <a href="#" class="logo-link">
+                    <div class="logo-svg-wrap">
+                        <span class="logo-favo">FAVO</span>
+                        <span class="logo-cafe">Café</span>
+                    </div>
+                </a>
+                <nav>
+                    <a href="#">Home</a>
+                    <a href="#sobre">Sobre nós</a>
+                    <a href="#produtos">Produtos</a>
+                    <a href="#lojas">Lojas</a>
+                    <a href="#franquia">Franquia</a>
+                </nav>
+                <a href="Cardapio-site.pdf" class="btn-cardapio">📄 Cardápio</a>
+                <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+            <div class="nav-mobile" id="navMobile">
+                <a href="#">Home</a>
+                <a href="#sobre">Sobre nós</a>
+                <a href="#produtos">Produtos</a>
+                <a href="#lojas">Lojas</a>
+                <a href="#franquia">Franquia</a>
+            </div>
+        </header>
+
+        <section class="hero">
+            <img
+                src="banner.png"
+                alt="FAVO Café — seus momentos em família merecem um sabor especial"
+                class="hero-banner-img"
+            />
+            <div class="hero-overlay"></div>
+            <div class="hero-wave-top">
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 1000 100"
+                    preserveAspectRatio="none"
+                >
+                    <path
+                        class="wave-fill"
+                        d="M790.5,93.1c-59.3-5.3-116.8-18-192.6-50c-29.6-12.7-76.9-31-100.5-35.9c-23.6-4.9-52.6-7.8-75.5-5.3
+                    c-10.2,1.1-22.6,1.4-50.1,7.4c-27.2,6.3-58.2,16.6-79.4,24.7c-41.3,15.9-94.9,21.9-134,22.6C72,58.2,0,25.8,0,25.8V100h1000V65.3
+                    c0,0-51.5,19.4-106.2,25.7C839.5,97,814.1,95.2,790.5,93.1z"
+                    />
+                </svg>
+            </div>
+        </section>
+
+        <section id="produtos">
+            <div class="secao">
+                <h2 class="secao-titulo fade-in">
+                    Qual tipo de bolo está buscando?
+                </h2>
+                <p class="secao-subtitulo fade-in">
+                    Selecione a categoria para ver todos os bolos disponíveis em
+                    nosso cardápio:
+                </p>
+                <div class="filtros fade-in">
+                    <button class="filtro-tag ativo" data-filtro="todos">
+                        Todos
+                    </button>
+                    <button class="filtro-tag" data-filtro="novidades">
+                        Novidades
+                    </button>
+                    <button class="filtro-tag" data-filtro="doces-festa">
+                        Doces para Festa
+                    </button>
+                    <button class="filtro-tag" data-filtro="zero-acucar">
+                        Bolos Zero Açúcar
+                    </button>
+                    <button class="filtro-tag" data-filtro="trufados">
+                        Bolos Trufados
+                    </button>
+                    <button class="filtro-tag" data-filtro="sem-lactose">
+                        Sem Lactose
+                    </button>
+                    <button class="filtro-tag" data-filtro="morango">
+                        Recheio Morango
+                    </button>
+                    <button class="filtro-tag" data-filtro="doce-leite">
+                        Recheio Doce de Leite
+                    </button>
+                    <button class="filtro-tag" data-filtro="frutas">
+                        Recheio de Frutas
+                    </button>
+                    <button class="filtro-tag" data-filtro="mil-folhas">
+                        Mil Folhas
+                    </button>
+                    <button class="filtro-tag" data-filtro="chocolate">
+                        Massa de Chocolate
+                    </button>
+                </div>
+                <div class="produtos-grid" id="produtosGrid">
+                    <div class="produto-card fade-in" data-cat="novidades">
+                        <div class="produto-thumb">
+                            <img src="4.png" alt="Brownie com cobertura" /><span
+                                class="produto-badge"
+                                >Novo</span
+                            >
+                        </div>
+                        <div class="produto-info">
+                            <div class="produto-nome">
+                                Brownie Cobertura Branca
+                            </div>
+                            <div class="produto-desc">
+                                Brownie denso de chocolate com cobertura de
+                                cream cheese e gotas de chocolate.
+                            </div>
+                            <div class="produto-rodape">
+                                <div class="produto-preco">
+                                    <small>R$</small> 12,90
+                                </div>
+                                <button
+                                    class="btn-add"
+                                    onclick="
+                                        this.textContent = '✓';
+                                        setTimeout(
+                                            () => (this.textContent = '+'),
+                                            900,
+                                        );
+                                    "
+                                >
+                                    +
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="produto-card fade-in" data-cat="trufados">
+                        <div class="produto-thumb">
+                            <img src="1.png" alt="Cookie chocolate duplo" />
+                        </div>
+                        <div class="produto-info">
+                            <div class="produto-nome">
+                                Cookie Chocolate Duplo
+                            </div>
+                            <div class="produto-desc">
+                                Cookie recheado com gotas de chocolate branco e
+                                meio amargo. Crocante por fora, macio por
+                                dentro.
+                            </div>
+                            <div class="produto-rodape">
+                                <div class="produto-preco">
+                                    <small>R$</small> 9,90
+                                </div>
+                                <button
+                                    class="btn-add"
+                                    onclick="
+                                        this.textContent = '✓';
+                                        setTimeout(
+                                            () => (this.textContent = '+'),
+                                            900,
+                                        );
+                                    "
+                                >
+                                    +
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="produto-card fade-in" data-cat="morango">
+                        <div class="produto-thumb">
+                            <img src="2.png" alt="Brownie clássico" /><span
+                                class="produto-badge"
+                                >Favorito</span
+                            >
+                        </div>
+                        <div class="produto-info">
+                            <div class="produto-nome">Brownie Clássico</div>
+                            <div class="produto-desc">
+                                Brownie artesanal com chocolate belga 70%,
+                                textura úmida e sabor intenso.
+                            </div>
+                            <div class="produto-rodape">
+                                <div class="produto-preco">
+                                    <small>R$</small> 10,90
+                                </div>
+                                <button
+                                    class="btn-add"
+                                    onclick="
+                                        this.textContent = '✓';
+                                        setTimeout(
+                                            () => (this.textContent = '+'),
+                                            900,
+                                        );
+                                    "
+                                >
+                                    +
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="produto-card fade-in" data-cat="doce-leite">
+                        <div class="produto-thumb">
+                            <img src="3.png" alt="Cookie caramelo" />
+                        </div>
+                        <div class="produto-info">
+                            <div class="produto-nome">
+                                Cookie Caramelo & Nuts
+                            </div>
+                            <div class="produto-desc">
+                                Cookie amanteigado com gotas de caramelo e
+                                castanhas selecionadas. Irresistível.
+                            </div>
+                            <div class="produto-rodape">
+                                <div class="produto-preco">
+                                    <small>R$</small> 9,90
+                                </div>
+                                <button
+                                    class="btn-add"
+                                    onclick="
+                                        this.textContent = '✓';
+                                        setTimeout(
+                                            () => (this.textContent = '+'),
+                                            900,
+                                        );
+                                    "
+                                >
+                                    +
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="produto-card fade-in" data-cat="doces-festa">
+                        <div class="produto-thumb">
+                            <img src="4.png" alt="Brownie festa" />
+                        </div>
+                        <div class="produto-info">
+                            <div class="produto-nome">Caixa Brownie Festa</div>
+                            <div class="produto-desc">
+                                Caixa com 12 brownies selecionados, perfeita
+                                para presentear e servir em eventos.
+                            </div>
+                            <div class="produto-rodape">
+                                <div class="produto-preco">
+                                    <small>R$</small> 89,90
+                                </div>
+                                <button
+                                    class="btn-add"
+                                    onclick="
+                                        this.textContent = '✓';
+                                        setTimeout(
+                                            () => (this.textContent = '+'),
+                                            900,
+                                        );
+                                    "
+                                >
+                                    +
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="produto-card fade-in" data-cat="zero-acucar">
+                        <div class="produto-thumb">
+                            <img src="2.png" alt="Brownie zero açúcar" /><span
+                                class="produto-badge"
+                                >Zero Açúcar</span
+                            >
+                        </div>
+                        <div class="produto-info">
+                            <div class="produto-nome">Brownie Zero Açúcar</div>
+                            <div class="produto-desc">
+                                Mesma receita irresistível sem açúcar
+                                adicionado. Para quem não abre mão do sabor.
+                            </div>
+                            <div class="produto-rodape">
+                                <div class="produto-preco">
+                                    <small>R$</small> 13,90
+                                </div>
+                                <button
+                                    class="btn-add"
+                                    onclick="
+                                        this.textContent = '✓';
+                                        setTimeout(
+                                            () => (this.textContent = '+'),
+                                            900,
+                                        );
+                                    "
+                                >
+                                    +
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="produto-card fade-in" data-cat="sem-lactose">
+                        <div class="produto-thumb">
+                            <img src="1.png" alt="Cookie sem lactose" />
+                        </div>
+                        <div class="produto-info">
+                            <div class="produto-nome">Cookie Sem Lactose</div>
+                            <div class="produto-desc">
+                                Cookie crocante e gostoso totalmente sem
+                                lactose. Todo mundo pode aproveitar.
+                            </div>
+                            <div class="produto-rodape">
+                                <div class="produto-preco">
+                                    <small>R$</small> 10,90
+                                </div>
+                                <button
+                                    class="btn-add"
+                                    onclick="
+                                        this.textContent = '✓';
+                                        setTimeout(
+                                            () => (this.textContent = '+'),
+                                            900,
+                                        );
+                                    "
+                                >
+                                    +
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="produto-card fade-in" data-cat="frutas">
+                        <div class="produto-thumb">
+                            <img src="3.png" alt="Cookie frutas vermelhas" />
+                        </div>
+                        <div class="produto-info">
+                            <div class="produto-nome">
+                                Cookie Frutas Vermelhas
+                            </div>
+                            <div class="produto-desc">
+                                Cookie com gotas de chocolate branco e
+                                cranberry. Equilíbrio perfeito de sabores.
+                            </div>
+                            <div class="produto-rodape">
+                                <div class="produto-preco">
+                                    <small>R$</small> 11,90
+                                </div>
+                                <button
+                                    class="btn-add"
+                                    onclick="
+                                        this.textContent = '✓';
+                                        setTimeout(
+                                            () => (this.textContent = '+'),
+                                            900,
+                                        );
+                                    "
+                                >
+                                    +
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="produto-card fade-in" data-cat="mil-folhas">
+                        <div class="produto-thumb">
+                            <img src="4.png" alt="Brownie recheado" />
+                        </div>
+                        <div class="produto-info">
+                            <div class="produto-nome">Brownie Recheado</div>
+                            <div class="produto-desc">
+                                Brownie com camadas de recheio cremoso de
+                                chocolate branco e avelã.
+                            </div>
+                            <div class="produto-rodape">
+                                <div class="produto-preco">
+                                    <small>R$</small> 14,90
+                                </div>
+                                <button
+                                    class="btn-add"
+                                    onclick="
+                                        this.textContent = '✓';
+                                        setTimeout(
+                                            () => (this.textContent = '+'),
+                                            900,
+                                        );
+                                    "
+                                >
+                                    +
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="produto-card fade-in" data-cat="chocolate">
+                        <div class="produto-thumb">
+                            <img src="2.png" alt="Brownie intenso" /><span
+                                class="produto-badge"
+                                >Novo</span
+                            >
+                        </div>
+                        <div class="produto-info">
+                            <div class="produto-nome">Brownie Intenso 70%</div>
+                            <div class="produto-desc">
+                                Para os amantes de chocolate real: cacau 70%,
+                                sem concessões, máximo sabor.
+                            </div>
+                            <div class="produto-rodape">
+                                <div class="produto-preco">
+                                    <small>R$</small> 13,90
+                                </div>
+                                <button
+                                    class="btn-add"
+                                    onclick="
+                                        this.textContent = '✓';
+                                        setTimeout(
+                                            () => (this.textContent = '+'),
+                                            900,
+                                        );
+                                    "
+                                >
+                                    +
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="produto-card fade-in" data-cat="novidades">
+                        <div class="produto-thumb">
+                            <img src="1.png" alt="Cookie Oreo" />
+                        </div>
+                        <div class="produto-info">
+                            <div class="produto-nome">Cookie Oreo Recheado</div>
+                            <div class="produto-desc">
+                                Cookie com pedaços de Oreo e recheio cremoso de
+                                baunilha. Novidade da semana!
+                            </div>
+                            <div class="produto-rodape">
+                                <div class="produto-preco">
+                                    <small>R$</small> 11,90
+                                </div>
+                                <button
+                                    class="btn-add"
+                                    onclick="
+                                        this.textContent = '✓';
+                                        setTimeout(
+                                            () => (this.textContent = '+'),
+                                            900,
+                                        );
+                                    "
+                                >
+                                    +
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="produto-card fade-in" data-cat="doces-festa">
+                        <div class="produto-thumb">
+                            <img src="3.png" alt="Caixa cookies" />
+                        </div>
+                        <div class="produto-info">
+                            <div class="produto-nome">
+                                Caixa Cookie Presente
+                            </div>
+                            <div class="produto-desc">
+                                Caixa presenteável com 10 cookies sortidos. O
+                                presente perfeito para quem ama doces.
+                            </div>
+                            <div class="produto-rodape">
+                                <div class="produto-preco">
+                                    <small>R$</small> 79,90
+                                </div>
+                                <button
+                                    class="btn-add"
+                                    onclick="
+                                        this.textContent = '✓';
+                                        setTimeout(
+                                            () => (this.textContent = '+'),
+                                            900,
+                                        );
+                                    "
+                                >
+                                    +
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ver-todos-wrap fade-in">
+                    <a href="#" class="btn-ver-todos">Ver todos os bolos →</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="lojas" class="divisor">
+            <div class="secao">
+                <h2 class="secao-titulo fade-in">Venha nos Visitar</h2>
+                <p class="secao-subtitulo fade-in">
+                    Atendemos pelo WhatsApp — clique no botão para fazer seu
+                    pedido:
+                </p>
+                <div class="lojas-grid">
+                    <div class="loja-card fade-in">
+                        <div class="loja-cidade">
+                            📍 Estrada da Gávea 419 - B
+                        </div>
+                        <div class="loja-nome">FAVO Café — Rocinha</div>
+                        <div class="loja-btns">
+                            <a
+                                href="https://wa.me/5521983105059"
+                                target="_blank"
+                                class="btn-wpp"
+                                >💬 WhatsApp</a
+                            >
+                            <a
+                                href="https://maps.app.goo.gl/nbyMcXm9Uy9dgvJt6"
+                                target="_blank"
+                                class="btn-mapa"
+                                >🗺 Ver no mapa</a
+                            >
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <div class="footer-dark">
+                <!-- ONDA — mesma curva do hero, virada para baixo, fill branco entrando no escuro -->
+                <div class="footer-wave">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 1000 100"
+                        preserveAspectRatio="none"
+                    >
+                        <path
+                            fill="#ffffff"
+                            d="M790.5,93.1c-59.3-5.3-116.8-18-192.6-50c-29.6-12.7-76.9-31-100.5-35.9
+                        c-23.6-4.9-52.6-7.8-75.5-5.3c-10.2,1.1-22.6,1.4-50.1,7.4c-27.2,6.3-58.2,16.6-79.4,24.7
+                        c-41.3,15.9-94.9,21.9-134,22.6C72,58.2,0,25.8,0,25.8V0h1000v34.7
+                        c0,0-51.5-19.4-106.2-25.7C839.5,3,814.1,4.8,790.5,93.1z"
+                        />
+                    </svg>
+                </div>
+
+                <div class="footer-dark-inner">
+                    <div
+                        class="logo-svg-wrap"
+                        style="width: 90px; height: 90px; margin: 0 auto 1.5rem"
+                    >
+                        <span class="logo-favo" style="font-size: 1.7rem"
+                            >FAVO</span
+                        >
+                        <span class="logo-cafe">Café</span>
+                    </div>
+                    <h3 class="footer-redes-titulo">
+                        Acompanhe nossas redes sociais
+                    </h3>
+                    <div class="footer-redes">
+                        <a
+                            href="https://www.instagram.com/favocafee?igsh=MTBmZXdwaGw5bWp3dQ=="
+                            target="_blank"
+                            class="footer-rede-ico"
+                            aria-label="Instagram"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="26"
+                                height="26"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <rect
+                                    x="2"
+                                    y="2"
+                                    width="20"
+                                    height="20"
+                                    rx="5"
+                                    ry="5"
+                                />
+                                <circle cx="12" cy="12" r="4" />
+                                <circle
+                                    cx="17.5"
+                                    cy="6.5"
+                                    r="0.5"
+                                    fill="currentColor"
+                                    stroke="none"
+                                />
+                            </svg>
+                        </a>
+                        <a
+                            href="#"
+                            class="footer-rede-ico"
+                            aria-label="Facebook"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="26"
+                                height="26"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path
+                                    d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                                />
+                            </svg>
+                        </a>
+                    </div>
+                    <a
+                        href="https://wa.me/5521983105059"
+                        target="_blank"
+                        class="btn-contato-footer"
+                        >ENTRAR EM CONTATO</a
+                    >
+                    <p class="footer-direitos">Todos os direitos reservados</p>
+                </div>
+            </div>
+        </footer>
+
+        <script>
+            function toggleMenu() {
+                document.getElementById("navMobile").classList.toggle("aberto");
+            }
+            document.querySelectorAll(".filtro-tag").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    document
+                        .querySelectorAll(".filtro-tag")
+                        .forEach((b) => b.classList.remove("ativo"));
+                    btn.classList.add("ativo");
+                    const f = btn.dataset.filtro;
+                    document
+                        .querySelectorAll(".produto-card")
+                        .forEach((card) => {
+                            card.classList.toggle(
+                                "oculto",
+                                f !== "todos" && card.dataset.cat !== f,
+                            );
+                        });
+                });
+            });
+            const obs = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((e) => {
+                        if (e.isIntersecting) e.target.classList.add("visivel");
+                    });
+                },
+                { threshold: 0.12 },
+            );
+            document
+                .querySelectorAll(".fade-in")
+                .forEach((el) => obs.observe(el));
+            document.querySelectorAll('a[href^="#"]').forEach((a) => {
+                a.addEventListener("click", (e) => {
+                    const t = document.querySelector(a.getAttribute("href"));
+                    if (t) {
+                        e.preventDefault();
+                        t.scrollIntoView({ behavior: "smooth" });
+                    }
+                });
+            });
+        </script>
+    </body>
+</html>
